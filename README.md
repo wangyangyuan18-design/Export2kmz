@@ -9,7 +9,7 @@ Exports selected vector layers from the current QGIS project to a Google Earth K
 - Per-layer statistics are user-controlled: select `要素数量` to append the feature count, select `字段求和` plus a numeric field to append its sum, or uncheck both to append no statistic. The two modes are mutually exclusive.
 - When `字段求和` and `字段分组` are both selected, the parent layer folder shows the whole-layer sum and each child field-group folder shows that group's subtotal.
 - For `SUB BOX`, counts features by the `Type` field and writes compact child Folder names such as `SUB BOX(70/30)=8`, `SUB BOX(50/50)=4`, and `END BOX=4`.
-- The same controls apply to all layer types, including HOMES PASS layers and Feeder Cable; no layer name is hard-wired to a particular statistic.
+- HOMES PASS defaults to summing `UNITS` for these seven layers: `Sdus`, `Mdus`, `Church`, `Commercial`, `Hospitals`, `Institution`, and `Offices`. Each layer can still be changed independently in the export dialog.
 - Retains the layer's existing placemark Name, geometry, selected Description field, and optional ExtendedData attributes.
 - Keeps renderer categories with zero features in the SUB BOX Type folders when those categories exist in the QGIS categorized renderer.
 - Supports style templates and per-layer Description field selection.
