@@ -573,6 +573,19 @@ class ExportDialog(QDialog):
             sync_check = QCheckBox()
             sync_check.setToolTip("同步统计方式、求和字段和 Description 到工程中所有同名图层")
             self.table.setCellWidget(row, 11, sync_check)
+            # HOMES PASS 默认按 UNITS 求和。名单包含现行 7 个业务图层；
+            # 仍可在导出界面逐层调整统计方式。
+            homes_units_layers = {
+                "sdus", "mdus", "church", "commercial",
+                "hospitals", "institution", "offices"
+            }
+            if layer.name().strip().casefold() in homes_units_layers:
+                units_index = sum_field.findData(_field_name(layer, "UNITS") or "")
+                if units_index >= 0:
+                    sum_field.setCurrentIndex(units_index)
+                    count_check.setChecked(False)
+                    sum_check.setChecked(True)
+
             # SUB BOX is always categorized by its Type field for ODN KMZ output.
             if layer.name().strip().casefold() == "sub box":
                 type_index = group.findData(_field_name(layer, "Type") or "")
